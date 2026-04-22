@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SITE WEB3 TESTE</title>
+</head>
+<body>
+    <h1>MEU CONTRATO </h1>
+    <p>endereco: 0x5FbDB2315678afecb367f032d93F642f64180aa3</p>
+
+    <br><br>
+
+    <div style="border: 2px solid black;">
+        <label>Escreve aqui:</label>
+        <input type="text" id="input_">
+        <button onclick="mudar()">CLICA AQUI PARA MUDAR</button>
+    </div>
+
+    <p>Status: <span id="log">parado...</span></p>
+
+    <script src="https://cdn.ethers.io/lib/ethers-5.2.umd.min.js"></script>
+    <script>
+        // Baseado de tutorial da net
+        async function mudar() {
+            var input = document.getElementById('input_').value;
+            document.getElementById('log').innerHTML = "enviando...!";
+
+            const provider = new ethers.providers.Web3Provider(window.ethereum);
+            await provider.send("eth_requestAccounts", []);
+            const signer = provider.getSigner();
+
+            const abi = [{ "inputs": [], "name": "howManyChanges", "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "textSave", "outputs": [{ "internalType": "string", "name": "", "type": "string" }], "stateMutability": "view", "type": "function" }, { "inputs": [{ "internalType": "string", "name": "newText", "type": "string" }], "name": "changeAll", "outputs": [], "stateMutability": "nonpayable", "type": "function" }];
+            const contract = new ethers.Contract("0x5FbDB2315678afecb367f032d93F642f64180aa3", abi, signer);
+
+            const tx = await contract.changeAll(input);
+            await tx.wait();
+
+            document.getElementById('log').innerHTML = "TUDO OK!!";
+            alert("Enviado com sucesso");
+        }
+    </script>
+</body>
+</html>
